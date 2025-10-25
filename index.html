@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<body>
+<h1>All JavaScript Programs</h1>
+
+<!-- 1. Armstrong -->
+<div class="section">
+<h3>1. Armstrong Number</h3>
+<input type="number" id="arm">
+<button onclick="armstrong()">Check</button>
+<p id="out1"></p>
+</div>
+
+<!-- 2. Strong Password -->
+<div class="section">
+<h3>2. Strong Password Validation</h3>
+<input type="text" id="pwd">
+<button onclick="passcheck()">Validate</button>
+<p id="out2"></p>
+</div>
+
+<!-- 3. Palindrome -->
+<div class="section">
+<h3>3. Palindrome Number</h3>
+<input type="number" id="pal">
+<button onclick="palindrome()">Check</button>
+<p id="out3"></p>
+</div>
+
+<!-- 4. Factorial -->
+<div class="section">
+<h3>4. Factorial of Number</h3>
+<input type="number" id="fact">
+<button onclick="factorial()">Find</button>
+<p id="out4"></p>
+</div>
+
+<!-- 5. Perfect Number -->
+<div class="section">
+<h3>5. Perfect Number</h3>
+<input type="number" id="perf">
+<button onclick="perfect()">Check</button>
+<p id="out5"></p>
+</div>
+
+<!-- 6. Vowels & Consonants -->
+<div class="section">
+<h3>6. Count Vowels and Consonants</h3>
+<input type="text" id="text">
+<button onclick="countVC()">Count</button>
+<p id="out6"></p>
+</div>
+
+<!-- 7. Prime -->
+<div class="section">
+<h3>7. Prime Number</h3>
+<input type="number" id="prime">
+<button onclick="prime()">Check</button>
+<p id="out7"></p>
+</div>
+
+<!-- 8. GCD -->
+<div class="section">
+<h3>8. GCD of Two Numbers</h3>
+<input type="number" id="a" placeholder="First">
+<input type="number" id="b" placeholder="Second">
+<button onclick="gcd()">Find</button>
+<p id="out8"></p>
+</div>
+
+<!-- 9. Fibonacci -->
+<div class="section">
+<h3>9. Fibonacci Series</h3>
+<input type="number" id="fibn">
+<button onclick="fibonacci()">Generate</button>
+<p id="out9"></p>
+</div>
+
+<!-- 10. Date Validation -->
+<div class="section">
+<h3>10. Validate Date (dd-mm-yyyy)</h3>
+<input type="text" id="date" placeholder="dd-mm-yyyy">
+<button onclick="checkDate()">Check</button>
+<p id="out10"></p>
+</div>
+
+<script>
+// 1. Armstrong
+function armstrong(){
+  let n = document.getElementById("arm").value;
+  let temp = n, sum = 0;
+  while(temp > 0){
+    let d = temp % 10;
+    sum += d*d*d;
+    temp = parseInt(temp / 10);
+  }
+  document.getElementById("out1").innerHTML = (sum == n) ? n+" is Armstrong" : n+" is not Armstrong";
+}
+
+// 2. Strong Password
+function passcheck(){
+  let p = document.getElementById("pwd").value;
+  if(p.length >= 8 && /[A-Z]/.test(p) && /[a-z]/.test(p) && /[0-9]/.test(p) && /[@#$%&*!]/.test(p))
+    document.getElementById("out2").innerHTML = "Strong Password";
+  else
+    document.getElementById("out2").innerHTML = "Weak Password";
+}
+
+// 3. Palindrome
+function palindrome(){
+  let n = document.getElementById("pal").value;
+  let temp = n, rev = 0;
+  while(temp > 0){
+    let d = temp % 10;
+    rev = rev * 10 + d;
+    temp = parseInt(temp / 10);
+  }
+  document.getElementById("out3").innerHTML = (n == rev) ? n+" is Palindrome" : n+" is not Palindrome";
+}
+
+// 4. Factorial
+function factorial(){
+  let n = document.getElementById("fact").value;
+  let f = 1;
+  for(let i=1;i<=n;i++) f *= i;
+  document.getElementById("out4").innerHTML = "Factorial of "+n+" = "+f;
+}
+
+// 5. Perfect
+function perfect(){
+  let n = document.getElementById("perf").value;
+  let sum = 0;
+  for(let i=1;i<n;i++) if(n%i==0) sum += i;
+  document.getElementById("out5").innerHTML = (sum == n) ? n+" is Perfect" : n+" is not Perfect";
+}
+
+// 6. Vowels & Consonants
+function countVC(){
+  let str = document.getElementById("text").value.toLowerCase();
+  let v=0,c=0;
+  for(let i=0;i<str.length;i++){
+    let ch=str[i];
+    if(ch>='a' && ch<='z'){
+      if('aeiou'.includes(ch)) v++; else c++;
+    }
+  }
+  document.getElementById("out6").innerHTML = "Vowels: "+v+" , Consonants: "+c;
+}
+
+// 7. Prime
+function prime(){
+  let n = document.getElementById("prime").value;
+  let count = 0;
+  for(let i=1;i<=n;i++) if(n%i==0) count++;
+  document.getElementById("out7").innerHTML = (count==2)? n+" is Prime": n+" is not Prime";
+}
+
+// 8. GCD
+function gcd(){
+  let a = parseInt(document.getElementById("a").value);
+  let b = parseInt(document.getElementById("b").value);
+  let g = 1;
+  for(let i=1;i<=a && i<=b;i++) if(a%i==0 && b%i==0) g=i;
+  document.getElementById("out8").innerHTML = "GCD = "+g;
+}
+
+// 9. Fibonacci
+function fibonacci(){
+  let n = document.getElementById("fibn").value;
+  let a=0,b=1,s=a+" "+b;
+  for(let i=2;i<n;i++){
+    let c=a+b; s+=" "+c;
+    a=b; b=c;
+  }
+  document.getElementById("out9").innerHTML = s;
+}
+
+// 10. Date Validation
+function checkDate(){
+  let d = document.getElementById("date").value;
+  let parts = d.split("-");
+  if(parts.length==3){
+    let day=parseInt(parts[0]);
+    let mon=parseInt(parts[1]);
+    let yr=parseInt(parts[2]);
+    if(day>0 && day<=31 && mon>0 && mon<=12 && yr>1000)
+      document.getElementById("out10").innerHTML = "Valid Date";
+    else
+      document.getElementById("out10").innerHTML = "Invalid Date Values";
+  }else{
+    document.getElementById("out10").innerHTML = "Invalid Format! Use dd-mm-yyyy";
+  }
+}
+</script>
+</body>
+</html>
